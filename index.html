@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>CueWeft · Compare subtitle coverage</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header><div class="brand"><span aria-hidden="true"></span>CueWeft</div>
+    <div class="row"><span class="private" data-ja="端末内で処理">Local only</span>
+      <button id="lang" type="button">日本語</button></div>
+  </header>
+  <h1 data-ja="どの字幕が抜けた？">Which captions went missing?</h1>
+  <p class="intro" data-ja="原文と訳文の字幕が表示される時間を比較します。行数や区切り方が違っても大丈夫です。">Compare when captions appear, even when a translation splits or combines lines.</p>
+  <section id="pair" aria-label="Subtitle files">
+    <div><label for="a"><b>A</b> <span data-ja="原文">Original</span></label>
+      <input type="file" id="a" accept=".srt,.vtt" aria-describedby="hint"></div>
+    <div><label for="b"><b>B</b> <span data-ja="訳文">Translation</span></label>
+      <input type="file" id="b" accept=".srt,.vtt" aria-describedby="hint"></div>
+  </section>
+  <div class="row spread"><small id="hint" data-ja="各ファイルは UTF-8 の SRT / WebVTT。上限は 4 MiB。">SRT or WebVTT · UTF-8 · up to 4 MiB each</small>
+    <button id="reset" data-ja="ファイルを閉じて例に戻る">Reset to example</button>
+  </div>
+  <noscript>Enable JavaScript to compare files. No network is needed.</noscript>
+  <div role="alert" id="error"></div>
+  <div role="status" id="notice"></div>
+  <section id="result" hidden aria-labelledby="heading">
+    <div class="row spread">
+      <h2 id="heading" data-ja="片方だけに字幕がある区間">Time with only one track</h2>
+      <span id="shared"></span>
+    </div>
+    <canvas id="plot" aria-hidden="true"></canvas>
+    <div id="totals"></div>
+    <p id="warning"></p>
+    <div class="row spread controls">
+      <label><span data-ja="表示する最短時間">Minimum gap</span>
+        <select id="min">
+          <option value="1" data-ja="すべて">All</option>
+          <option value="100">100 ms</option>
+          <option value="300" selected>300 ms</option>
+          <option value="500">500 ms</option>
+          <option value="1000">1 s</option>
+          <option value="2000">2 s</option>
+        </select>
+      </label>
+      <button id="save" data-ja="本文なしで JSON 保存">Export text-free JSON</button>
+    </div>
+    <p id="count" aria-live="polite"></p>
+    <ol id="list"></ol>
+    <button id="more" hidden data-ja="次の 20 件を表示">Show next 20</button>
+  </section>
+  <footer data-ja="原文も訳文も上書きしません。時間の差は確認候補です。訳の正しさや同時発話の欠落は判定できません。">Files are never rewritten. Timing gaps are leads, not proof of a mistranslation. Simultaneous speakers can hide omissions.</footer>
+</main>
+</body>
+</html>

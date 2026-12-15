@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 252" role="img" aria-labelledby="title desc">
+  <title id="title">CueWeft · Same count, different captions</title>
+  <desc id="desc">The translated track splits a sentence and merges two other lines without losing time. The train bell is absent on B for 1.5 seconds and closing doors are absent on A for one second.</desc>
+  <rect width="920" height="252" fill="#132e30" rx="14"/>
+  <g fill="#f6f7f2" font-family="system-ui, sans-serif">
+    <text x="30" y="42" font-size="25" font-weight="700">Both tracks have four cues. Two moments are missing.</text>
+    <g font-size="16" font-family="monospace" fill="#c4dfdb">
+      <text x="109" y="79">0:00</text><text x="375" y="79">0:04</text><text x="655" y="79">0:08</text><text x="840" y="79">0:11</text>
+    </g>
+    <g font-size="20" font-weight="700">
+      <text x="30" y="123">A</text><text x="30" y="180">B</text>
+    </g>
+    <path fill="#74dbc0" d="M110 94h280v40H110z M425 94h105v40H425z M565 94h68v40H565z M637 94h138v40H637z"/>
+    <path fill="#ffa983" d="M110 151h138v40H110z M252 151h138v40H252z M565 151h210v40H565z M810 151h70v40H810z"/>
+    <path fill="none" stroke="#fff4a0" stroke-dasharray="6 4" stroke-width="2.5" d="M425 151h105v40H425z M810 94h70v40H810z"/>
+    <g fill="#132e30" font-size="16" font-weight="600" text-anchor="middle">
+      <text x="250" y="120">Meet at the west gate.</text><text x="477" y="120">[Bell]</text><text x="845" y="177">[Door]</text>
+    </g>
+    <g font-size="16" text-anchor="middle">
+      <text x="250" y="227">Split ✓</text><text x="477" y="227" fill="#fff4a0">B missing 1.5 s</text><text x="670" y="227">Merge ✓</text><text x="845" y="227" fill="#fff4a0">A missing 1 s</text>
+    </g>
+  </g>
+</svg>
